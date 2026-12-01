@@ -1,0 +1,69 @@
+{
+  "series": "Top 5 GTA 6 streamer moments",
+  "week": "Week of Dec 1, 2026",
+  "title": "top 5 gta 6 streamer moments this week (speed lost bigfoot 😳)",
+  "hook": "A scooter granny, a human statue and Bigfoot: Leonida had a strange week.",
+  "intro": "",
+  "outro": "",
+  "cta": "subscribe for more gta 6",
+  "thumb_top": "top 5 this week",
+  "thumb_text": "where did bigfoot go?",
+  "about": "The five best GTA 6 streamer moments of the week, ranked: Crayator, HasanAbi, xQc, DashieGames and IShowSpeed.",
+  "extra_tags": ["gta 6 bigfoot", "ishowspeed gta 6", "xqc gta 6", "dashie gta 6", "hasanabi gta 6", "crayator gta 6"],
+  "style": "minimal",
+  "encoder": "h264_nvenc",
+  "moments": [
+    {
+      "rank": 5,
+      "streamer": "Crayator",
+      "link": "twitch.tv/crayator",
+      "label": "the airport carpet is too real",
+      "clip": "C:/Users/Erck8/GTA-6-clip/yt_data/live/crayator_20261121_224711/moments/r01_airport_vod27290.mp4",
+      "layout": "wide",
+      "in": 50.1,
+      "out": 65.0,
+      "mask": [[0, 480, 460, 180]]
+    },
+    {
+      "rank": 4,
+      "streamer": "HasanAbi",
+      "link": "twitch.tv/hasanabi",
+      "label": "was winning this chase until...",
+      "clip": "C:/Users/Erck8/GTA-6-clip/yt_data/live/hasanabi_20261129_174404/moments/m003_256s.mp4",
+      "layout": "wide",
+      "in": 46.0,
+      "out": 61.6
+    },
+    {
+      "rank": 3,
+      "streamer": "xQc",
+      "link": "twitch.tv/xqc",
+      "label": "scooter granny got him banned",
+      "clip": "C:/Users/Erck8/GTA-6-clip/yt_data/live/xqc_20261122_004040/moments/r01_scooter_vod25380.mp4",
+      "layout": "wide",
+      "in": 63.0,
+      "out": 129.9
+    },
+    {
+      "rank": 2,
+      "streamer": "DashieGames",
+      "link": "youtube.com/@DashieGames",
+      "label": "tipped a human statue",
+      "clip": "C:/Users/Erck8/GTA-6-clip/yt_data/live/dashiegames_20261129_173258/moments/r_statue_m010m011_1655s.mp4",
+      "layout": "wide",
+      "in": 53.3,
+      "out": 116.6
+    },
+    {
+      "rank": 1,
+      "streamer": "IShowSpeed",
+      "link": "youtube.com/@IShowSpeed",
+      "label": "lost bigfoot",
+      "clip": "C:/Users/Erck8/GTA-6-clip/yt_data/live/ishowspeed_20261122_103526/moments/r01_bigfoot_vod6760.mp4",
+      "layout": "wide",
+      "in": 97.0,
+      "out": 160.0,
+      "mask": [[1590, 0, 330, 320]]
+    }
+  ]
+}
