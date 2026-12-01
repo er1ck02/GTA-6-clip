@@ -1,4 +1,4 @@
-# AI Clips / GTA-6-clip: handoff (updated 2026-11-27)
+# AI Clips / GTA-6-clip: handoff (updated 2026-11-30)
 
 Start here. Coordination happens in Universal Brain (dashboard http://127.0.0.1:4317, project `ai-clips`):
 check its inbox first.
@@ -11,12 +11,32 @@ check its inbox first.
 - Follow trends and numbers: ChatGPT picks what to make (Brain task #14), Claude builds it.
 - Narration is optional, used where it improves a video.
 
-## State
-- Production (recorder) is STOPPED (owner, 2026-11-26; still stopped 2026-11-27).
-  Restart only when the owner says so (Brain task #21). `production status` lists where each channel resumes. Start: `.venv\Scripts\python.exe -m app.cli production start
-  --no-browser`. Stop: `... production stop`. Status: `... production status`.
-- Auto-upload is OFF: `~/.clipstudio/config.yaml` has `upload.allow_channels: []`. The old list of 11 streamers is in
-  `config.yaml.bak-20261126`. Keep it empty.
+## State (2026-11-30, 10 PM MT)
+- Rules changed twice; both are on record and the conflict is the owner's to settle. 2026-11-26: no raw
+  re-posting, nothing up without the owner's OK, `upload.allow_channels: []`. 2026-11-29: owner said "resume
+  production ... resume working autouploading no need to confirm"; `~/.clipstudio/config.yaml` now lists 11
+  streamers again (empty list saved as `config.yaml.bak-20261129`) and `production.post_stand_ins` adds stand-ins.
+  There is still NO permission record for any streamer. The app has no uploader: "allowed" only marks a clip;
+  every post so far was made by hand in the browser.
+- Production server is RUNNING but records 0 streams. Windows Smart App Control (enforcing since the reboot on
+  11-30 7:15 PM) blocks `.venv\Scripts\yt-dlp.exe` ("WinError 4551, An Application Control policy has blocked
+  this file"). `python -m yt_dlp` and ffmpeg still run. Not worked around: owner decision (see Next 1).
+  The server is only editing the 64 moments left from 11-29 (they stay held for review).
+- Why it was down: the PC was put to sleep 11-29 10:33 PM (a program asked for it; which one is unknown) and
+  rebooted 11-30 7:15 PM. Nothing starts production after a reboot.
+  Start: `.venv\Scripts\python.exe -m app.cli production start --no-browser`. Stop: `... production stop`.
+  Status: `... production status`. Start log: `logs/production_start_20261130.log`.
+- Posted/scheduled (from Brain #122, #123, #145; not re-checked on 11-30, no browser): YouTube 3 PM MT slots:
+  Nov 28 xQc scooter, Nov 29 supertf airport, Nov 30 Crayator carpet, Dec 1 supertf store, Dec 2 Speed bigfoot,
+  Dec 3 supertf plane, Dec 4 Dashie statue, Dec 5 Hasan plane in tree, Dec 6 Hasan chase. TikTok old account
+  (suppressed, 0 views since Nov 24) has the first five scheduled to Dec 3. Instagram: only xQc scooter posted.
+  Held: `releases/2026-11-29/04_hasanabi_plane_throw` (story spoiler).
+- Week-49 top 5 (original format, minimal style) is built for review, not uploaded:
+  `yt_data/formats/top5_2026w49/` (episode.mp4 231 s, thumbnail, upload.json = unlisted). Spec:
+  formats worktree `docs/formats/episodes/top5_2026w49.json`. Order: 5 Crayator carpet, 4 Hasan chase flip,
+  3 xQc scooter granny, 2 Dashie human statue, 1 Speed bigfoot. Chat masked on Crayator and Speed (checked on
+  frames). NOT checked: music by ear (Hasan's truck may have the radio on), the long xQc window (63-130 s has a
+  quiet stretch around 91-103 s), Shorts cut-downs (built with `--no-shorts`).
 - YouTube @gta6clipsnn (2026-11-25): 16 Shorts, 16.3K views, median 816, best 4.3K (tg door shot), 1 follower.
   Single-streamer payoff moments beat compilations. TikTok held back after burst posting: space posts out.
 - Transcript library: ~2,000 `yt_data/projects/*/analysis/transcript.json`. Most source videos were deleted after
@@ -48,21 +68,16 @@ check its inbox first.
   `captions.enabled=true` for Shorts.
 
 ## Next
-1. Owner review of the five Shorts in `yt_data/releases/2026-11-27/` (upload unlisted first, read YouTube's
-   copyright check: in-car audio in 01). Post one a day at most; strong Speed clips first per the posting rule.
-2. Unbuilt moments, best first: IShowSpeed bigfoot sighting (m018-1385s, Nov 22; VOD izXcd-bU72k, segment already
-   pulled to `live/ishowspeed_20261122_103526/moments/r01_bigfoot_vod6760.mp4`) and Speed crocodile fight
-   (m022-1736s, source still on disk): both already appear in the unlisted Speed top 10, so only as standalone
-   Shorts if the owner wants that. Crayator's airport truck-gate ID check (pulled:
-   `live/crayator_20261121_224711/moments/r_m009_2172s_vod27326.mp4` 70-107 s) is a scripted mission beat; his only
-   lines are "that's how they check ID here?" and a "lax / LAX" pun, so it was skipped. supertf "airport security shit seriously" line (r01-airport-vod10200 374-385 s)
-   has no visual payoff (just driving with a wanted level). The selfie-stick NPC, dog rescue and long side quest
-   types from ChatGPT's slate are not in the transcript library (Nov 21-26); search chat logs
-   (`analysis/chat.json`) too, since chat names visual gags the streamer doesn't say out loud.
-3. Match ChatGPT's moment types (Brain msg #32) against new transcripts daily.
-4. Merge the formats worktree's newer commits into the main line (owner rules are on branch
-   `claude/formats-owner-rules`, pushed 2026-11-26).
-
+1. Owner: recorder vs Smart App Control. Either allow the change of the recorder to call `python -m yt_dlp`
+   instead of the blocked `yt-dlp.exe` launcher, or leave recording off. Do not turn Smart App Control off for this.
+2. Owner: rights stance (keep auto-upload marking with no permissions, or go back to the 11-26 rule), and
+   which streamers to ask for clipping permission. Keep a permission record per streamer before more posts.
+3. Owner review of `yt_data/formats/top5_2026w49/episode.mp4`; listen for licensed music; then upload unlisted
+   and read YouTube's copyright check.
+4. Review the 64 backlog clips the server is editing now, plus the untriaged 11-29 night moments (lead: Hasan
+   alien abduction, `hasanabi_20261129_210429` m005+m006). See `yt_data/releases/2026-11-29/TRIAGE.md`.
+5. Instagram for the Nov 29 - Dec 6 Shorts is not done (web cannot schedule). Lacy plane needs a VOD re-pull.
+6. Merge the formats worktree's commits into the main line (branch `claude/formats-owner-rules`).
 ## Repo notes
 - Untracked run artefacts (acceptance/long/yt run logs, acc_data*, long_data*, 17 GB yt_data/) are deliberately
   not committed.
