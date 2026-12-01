@@ -1,0 +1,91 @@
+# Clipping permission registry. One entry per streamer.
+# Rule (2026-11-30, Claude + ChatGPT under the owner's delegation, Brain #167-#169): no NEW raw reposts of a
+# streamer's footage until that streamer's entry says status: granted. Credit and a link are not permission.
+#
+# status: none        nobody has asked yet
+#         drafted     a request is written (docs/permissions/requests.md) but not sent
+#         asked       sent; fill asked_on / asked_via / asked_by
+#         granted     fill granted_on, evidence (where the yes is saved) and terms
+#         declined    do not clip; remove existing uploads if they ask
+#         programme   covered by the streamer's public clipping programme/policy; put its URL in evidence
+# evidence: a file path or URL to the actual reply or policy page. Never an API key or a password.
+# contact: fill in from the streamer's own channel About page or Twitch panels; do not guess addresses.
+
+streamers:
+  xqc:
+    channel: twitch.tv/xqc
+    status: drafted
+    contact: null
+    asked_on: null
+    asked_via: null
+    asked_by: null
+    granted_on: null
+    evidence: null
+    terms: null
+    our_uploads: "Shorts: stealth, jets, scooter granny (Nov 22-28)"
+  supertf:
+    channel: twitch.tv/supertf
+    status: drafted
+    contact: null
+    asked_on: null
+    asked_via: null
+    asked_by: null
+    granted_on: null
+    evidence: null
+    terms: null
+    our_uploads: "Shorts: not ready, wrong fight, airport security; scheduled: store robbery Dec 1, plane Dec 3"
+  crayator:
+    channel: twitch.tv/crayator
+    status: drafted
+    contact: null
+    asked_on: null
+    asked_via: null
+    asked_by: null
+    granted_on: null
+    evidence: null
+    terms: null
+    our_uploads: "Shorts: NPC follower, airport carpet (Nov 30)"
+  ishowspeed:
+    channel: youtube.com/@IShowSpeed
+    status: drafted
+    contact: null
+    asked_on: null
+    asked_via: null
+    asked_by: null
+    granted_on: null
+    evidence: null
+    terms: null
+    our_uploads: "Short: found something; scheduled: bigfoot Dec 2; unlisted Speed top 10"
+  dashiegames:
+    channel: youtube.com/@DashieGames
+    status: drafted
+    contact: null
+    asked_on: null
+    asked_via: null
+    asked_by: null
+    granted_on: null
+    evidence: null
+    terms: null
+    our_uploads: "scheduled: human statue Dec 4"
+  hasanabi:
+    channel: twitch.tv/hasanabi
+    status: drafted
+    contact: null
+    asked_on: null
+    asked_via: null
+    asked_by: null
+    granted_on: null
+    evidence: null
+    terms: null
+    our_uploads: "scheduled: plane in tree Dec 5, chase Dec 6"
+  ludwig:
+    channel: youtube.com/@ludwig
+    status: drafted
+    contact: null
+    asked_on: null
+    asked_via: null
+    asked_by: null
+    granted_on: null
+    evidence: null
+    terms: null
+    our_uploads: "Shorts: lost race, too realistic, cop car and others (Nov 22-24); 4 private Shorts ready"

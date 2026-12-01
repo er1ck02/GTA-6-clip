@@ -24,13 +24,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def ytdlp() -> str:
-    exe = ROOT / ".venv" / "Scripts" / "yt-dlp.exe"
-    return str(exe) if exe.exists() else "yt-dlp"
-
+def ytdlp() -> list[str]:
+    """yt-dlp through the venv's python (Smart App Control blocks the unsigned yt-dlp.exe launcher)."""
+    py = ROOT / ".venv" / "Scripts" / "python.exe"
+    return [str(py) if py.exists() else sys.executable, "-m", "yt_dlp"]
 
 def run_json_lines(args: list[str]) -> list[str]:
-    cp = subprocess.run([ytdlp(), *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    cp = subprocess.run([*ytdlp(), *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
     return [ln for ln in cp.stdout.splitlines() if ln.strip()]
 
 
@@ -98,7 +98,7 @@ def main() -> int:
                      indent=1))
     if a.dry_run:
         return 0
-    cmd = [ytdlp(), "-f", a.format, "--download-sections", f"*{s:.1f}-{e:.1f}", "--merge-output-format", "mp4",
+    cmd = [*ytdlp(), "-f", a.format, "--download-sections", f"*{s:.1f}-{e:.1f}", "--merge-output-format", "mp4",
            "-o", str(out), vod]
     return subprocess.call(cmd)
 

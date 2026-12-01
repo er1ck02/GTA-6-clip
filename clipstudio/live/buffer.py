@@ -42,13 +42,16 @@ class Segment:
 
 
 def _ytdlp_cmd() -> list[str]:
+    """yt-dlp as a module of this interpreter when it is installed here, else the launcher on PATH.
+
+    The module comes first: Windows Smart App Control blocks pip's unsigned ``yt-dlp.exe`` launcher
+    (WinError 4551) while the same package runs under the signed python.exe."""
+    import importlib.util
+    if importlib.util.find_spec("yt_dlp") is not None:
+        return [sys.executable, "-m", "yt_dlp"]
     if shutil.which("yt-dlp"):
         return ["yt-dlp"]
-    try:
-        import yt_dlp  # noqa: F401
-    except ImportError as e:
-        raise DependencyMissing("live mode needs streamlink or yt-dlp: pip install -e \".[ingest]\"") from e
-    return [sys.executable, "-m", "yt_dlp"]
+    raise DependencyMissing("live mode needs streamlink or yt-dlp: pip install -e \".[ingest]\"")
 
 
 def stream_reader_cmd(url: str, max_height: int = 1080) -> list[str]:

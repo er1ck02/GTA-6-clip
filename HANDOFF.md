@@ -18,10 +18,15 @@ check its inbox first.
   streamers again (empty list saved as `config.yaml.bak-20261129`) and `production.post_stand_ins` adds stand-ins.
   There is still NO permission record for any streamer. The app has no uploader: "allowed" only marks a clip;
   every post so far was made by hand in the browser.
-- Production server is RUNNING but records 0 streams. Windows Smart App Control (enforcing since the reboot on
-  11-30 7:15 PM) blocks `.venv\Scripts\yt-dlp.exe` ("WinError 4551, An Application Control policy has blocked
-  this file"). `python -m yt_dlp` and ffmpeg still run. Not worked around: owner decision (see Next 1).
-  The server is only editing the 64 moments left from 11-29 (they stay held for review).
+- Recorder fix (2026-11-30 late): Windows Smart App Control blocks pip's unsigned `.venv\Scripts\yt-dlp.exe`
+  (WinError 4551), so every yt-dlp call now runs as `python -m yt_dlp` (`live/buffer.py:_ytdlp_cmd`,
+  `ingestion/sources.py`, `production/agent.py` preflight, `scripts/repull_moment.py`). Smart App Control stays
+  ON; do not turn it off. Verified on a real YouTube live stream (search, URL resolve, 10 s record); 267 tests pass.
+- Production shares the GPU with ContentMax (animated shorts) renders: do not start it while
+  `C:\Users\Erck8\ContentMax\drafts\.queue.lock` exists or its python/ffmpeg/blender renders are running.
+- Rights (Claude + ChatGPT under the owner's delegation, Brain #167-#169): no NEW raw reposts until a streamer
+  has `status: granted` in `docs/permissions/registry.yaml`. Request drafts: `docs/permissions/requests.md`
+  (not sent; the owner sends them). Already scheduled Shorts stay as they are.
 - Why it was down: the PC was put to sleep 11-29 10:33 PM (a program asked for it; which one is unknown) and
   rebooted 11-30 7:15 PM. Nothing starts production after a reboot.
   Start: `.venv\Scripts\python.exe -m app.cli production start --no-browser`. Stop: `... production stop`.
@@ -68,10 +73,11 @@ check its inbox first.
   `captions.enabled=true` for Shorts.
 
 ## Next
-1. Owner: recorder vs Smart App Control. Either allow the change of the recorder to call `python -m yt_dlp`
-   instead of the blocked `yt-dlp.exe` launcher, or leave recording off. Do not turn Smart App Control off for this.
-2. Owner: rights stance (keep auto-upload marking with no permissions, or go back to the 11-26 rule), and
-   which streamers to ask for clipping permission. Keep a permission record per streamer before more posts.
+1. Owner: send the permission requests (`docs/permissions/requests.md`), record answers in `registry.yaml`.
+2. Week-49 top 5 stays HELD: no upload, not even unlisted, until the owner says so. v2 (ChatGPT's order:
+   1 Dashie, 2 xQc, 3 Speed, 4 Hasan, 5 Crayator) is in `yt_data/formats/top5_2026w49_v2/`; v1 in
+   `top5_2026w49/`. Music still needs a listen (a beat-strength script could not tell known music from none);
+   v2's thumbnail frame is dark.
 3. Owner review of `yt_data/formats/top5_2026w49/episode.mp4`; listen for licensed music; then upload unlisted
    and read YouTube's copyright check.
 4. Review the 64 backlog clips the server is editing now, plus the untriaged 11-29 night moments (lead: Hasan

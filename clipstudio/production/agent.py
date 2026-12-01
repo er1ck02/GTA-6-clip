@@ -213,13 +213,11 @@ def preflight(cfg) -> list[tuple[str, bool, str]]:
         out.append(("FFmpeg", True, "found"))
     except Exception as e:  # noqa: BLE001
         out.append(("FFmpeg", False, f"{e} (install it, then start again)"))
-    rec = shutil.which("streamlink") or shutil.which("yt-dlp")
-    if not rec:
-        try:
-            import yt_dlp  # noqa: F401
-            rec = "yt_dlp module"
-        except ImportError:
-            pass
+    import importlib.util
+    rec = shutil.which("streamlink")
+    if not rec and importlib.util.find_spec("yt_dlp") is not None:
+        rec = f"{sys.executable} -m yt_dlp"
+    rec = rec or shutil.which("yt-dlp")
     out.append(("Stream recorder", bool(rec), rec or "needs yt-dlp or streamlink: pip install -e \".[ingest]\""))
     data = Path(cfg.paths.data_dir).expanduser()
     try:

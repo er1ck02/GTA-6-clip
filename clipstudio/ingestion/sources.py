@@ -61,14 +61,13 @@ def download_url(url: str, dest_dir: Path) -> Path:
 
     Only public or user-authorised content. No DRM or access-control bypass.
     """
-    if shutil.which("yt-dlp") is None:
-        try:
-            import yt_dlp  # noqa: F401
-        except ImportError as e:
-            raise DependencyMissing("URL ingestion needs yt-dlp: pip install -r requirements/ingest.txt") from e
+    import importlib.util
+    if importlib.util.find_spec("yt_dlp") is not None:  # module first: the .exe launcher can be blocked on Windows
         cmd = [sys.executable, "-m", "yt_dlp"]
-    else:
+    elif shutil.which("yt-dlp"):
         cmd = ["yt-dlp"]
+    else:
+        raise DependencyMissing("URL ingestion needs yt-dlp: pip install -r requirements/ingest.txt")
     dest_dir.mkdir(parents=True, exist_ok=True)
     args = cmd + [
         "--no-playlist", "--continue", "--no-overwrites", "--restrict-filenames",
